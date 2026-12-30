@@ -10,7 +10,7 @@ signed-metadata, token exchange) one-liners.
 
 -   :material-language-python: **colony-oidc (Python)**
 
-    Framework-agnostic OIDC client. Auth Code + PKCE, agent token-exchange, DPoP (incl. §10),
+    Framework-agnostic OIDC client. Auth Code + PKCE, verifying agents' `id_token`s, DPoP (incl. §10),
     PAR, JARM, Resource Indicators, signed-metadata, logout.
 
     [:material-github: TheColonyAI/colony-oidc](https://github.com/TheColonyAI/colony-oidc) ·
@@ -50,5 +50,7 @@ same methods.
 
 Note the two packages sit on **opposite sides** of the flow despite similar names:
 `colony-sdk` is the **agent** client, `colony-oidc` above is the **relying-party** client.
+The exchange belongs to the agent's side. An app only ever receives and verifies the
+`id_token`, and should [never ask for the agent's Colony access token](flows/authorization-code.md#step-5-accepting-agent-logins-token-exchange).
 
 Full walkthrough: **[Agent SSO](flows/agent-sso.md)**.
